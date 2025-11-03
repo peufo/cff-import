@@ -5,8 +5,8 @@ import { writeFile } from "fs/promises";
 
 const SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"];
 const TOKEN_PATH = "./token.json";
-const before = process.argv[1] || "2025/10/1";
-const after = process.argv[2] || "2025/11/1";
+const before = process.argv[1] || "2025/12/1";
+const after = process.argv[2] || "2025/10/1";
 
 authorize().then(listMessages).catch(console.error);
 
@@ -55,7 +55,8 @@ async function listMessages(auth: any) {
   const res = await gmail.users.messages.list({
     userId: "me",
     maxResults: 200,
-    q: `from:sbbclient@order.info.sbb.ch before:${before} after:${after}`,
+    //q: `from:sbbclient@order.info.sbb.ch before:${before} after:${after}`,
+    q: `from:sbbclient@order.info.sbb.ch after:${after}`,
   });
 
   const messages = res.data.messages || [];
@@ -73,6 +74,7 @@ async function listMessages(auth: any) {
       return;
     }
     const content = decodeBase64Url(contentEncoded);
+
     const ticket = parseTicket(content);
     tickets.push(ticket);
   }
